@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.tanz.telegram-pinger</string>
+
+    <!-- caffeinate -i keeps the Mac from idle-sleeping for as long as the bot runs -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-i</string>
+        <string>/Users/tanmayy/projects/telegram-pinger/.venv/bin/python</string>
+        <string>/Users/tanmayy/projects/telegram-pinger/bot.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/tanmayy/projects/telegram-pinger</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <!-- Restart on crash; wait 10s between restarts so a bad config doesn't spin -->
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <key>StandardOutPath</key>
+    <string>/Users/tanmayy/projects/telegram-pinger/logs/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/tanmayy/projects/telegram-pinger/logs/launchd.err.log</string>
+</dict>
+</plist>

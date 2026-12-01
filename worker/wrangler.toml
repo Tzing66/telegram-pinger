@@ -1,0 +1,22 @@
+name = "telegram-pinger"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Every 2 minutes
+[triggers]
+crons = ["*/2 * * * *"]
+
+[vars]
+CHAT_ID = "9161943346"
+QUIET_HOURS = ""   # e.g. "23-07" (IST); empty = always send
+
+# Bundle messages.txt as a string
+[[rules]]
+type = "Text"
+globs = ["**/*.txt"]
+fallthrough = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "telegram-pinger"
+database_id = "809300bd-0098-44ce-9276-edbd5b5e3132"
