@@ -1,6 +1,6 @@
 # telegram-pinger
 
-just something i made this one time. a little telegram bot that sends a message every couple of minutes.
+just something i made this one time. a little telegram bot that sends a message every few hours.
 
 runs on cloudflare workers (`worker/`). messages live in `messages.txt`, one per line.
 

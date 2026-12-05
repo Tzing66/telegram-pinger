@@ -1,5 +1,5 @@
 // Telegram pinger on Cloudflare Workers.
-// - A cron trigger sends a random message from messages.txt every 2 minutes.
+// - A cron trigger sends a random message from messages.txt every 3 hours.
 // - Telegram calls this worker's URL (webhook) for /stop, /start and /status.
 // - State (paused, count, rotation queue) lives in D1 so it survives redeploys.
 import messagesText from "../../messages.txt";
@@ -103,7 +103,7 @@ async function sendPing(env) {
     return;
   }
   if (!res.ok) {
-    // 429 (rate limit) and other errors: skip this tick; the next one is 2 minutes away.
+    // 429 (rate limit) and other errors: skip this tick; the next one is 3 hours away.
     console.log(`Telegram error ${res.error_code}: ${res.description}`);
     return;
   }
